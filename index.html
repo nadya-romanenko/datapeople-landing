@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data People — HR-аналитика нового поколения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:           #FFF0F5;
+    --bg2:          #FFE4F0;
+    --surface:      #FFFFFF;
+    --card:         rgba(255,255,255,0.85);
+    --card-border:  rgba(255,105,180,0.18);
+    --pink:         #FF69B4;
+    --pink-deep:    #FF1493;
+    --pink-light:   #FFB6C1;
+    --pink-dim:     rgba(255,105,180,0.12);
+    --pink-dim2:    rgba(255,20,147,0.10);
+    --text:         #4A4A4A;
+    --text-mid:     #7A6070;
+    --text-dim:     #B89BAA;
+    --radius:       16px;
+    --radius-sm:    10px;
+    --shadow:       0 8px 32px rgba(255,105,180,0.15);
+    --shadow-hover: 0 16px 48px rgba(255,105,180,0.25);
+    --grad-primary: linear-gradient(135deg, #FF69B4, #FF1493);
+    --grad-soft:    linear-gradient(135deg, #FFF0F5, #FFE4F0);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(255,240,245,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,105,180,0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--grad-primary);
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .nav-cta:hover { opacity: .9; transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 140px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 30% 50%, rgba(255,105,180,0.14) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 75% 30%, rgba(255,20,147,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* dot pattern */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,105,180,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--pink-dim);
+    border: 1px solid rgba(255,105,180,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pink-deep);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--pink-deep);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: clamp(40px, 4.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin-bottom: 24px;
+  }
+  h1 .accent { color: var(--pink); }
+  h1 .accent2 { color: var(--pink-deep); }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-mid);
+    font-weight: 400;
+    max-width: 480px;
+    line-height: 1.65;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--grad-primary);
+    color: #FFFFFF;
+    border: none;
+    padding: 15px 32px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .btn-ghost {
+    color: var(--text-mid);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color .2s;
+  }
+  .btn-ghost:hover { color: var(--pink); }
+  .btn-ghost svg { transition: transform .2s; }
+  .btn-ghost:hover svg { transform: translateX(3px); }
+
+  /* ─── DASHBOARD MOCKUP ─── */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+  }
+
+  .dashboard {
+    background: #FFFFFF;
+    border: 1px solid rgba(255,105,180,0.15);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 40px 100px rgba(255,105,180,0.12), 0 0 0 1px rgba(255,105,180,0.08);
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  @keyframes floatCard {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .db-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .db-title { font-family: 'Comfortaa', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); }
+  .db-dots { display: flex; gap: 6px; }
+  .db-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .db-dot:nth-child(1) { background: #FF5F57; }
+  .db-dot:nth-child(2) { background: #FFBD2E; }
+  .db-dot:nth-child(3) { background: #28C840; }
+
+  .db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+
+  .db-stat {
+    background: rgba(255,240,245,0.7);
+    border: 1px solid rgba(255,105,180,0.12);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .db-stat-label { font-size: 11px; color: var(--text-dim); margin-bottom: 6px; }
+  .db-stat-val { font-family: 'Comfortaa', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); }
+  .db-stat-sub { font-size: 11px; margin-top: 4px; }
+  .up { color: #34D399; }
+  .down { color: #F87171; }
+
+  .db-chart-wrap {
+    background: rgba(255,240,245,0.5);
+    border: 1px solid rgba(255,105,180,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .db-chart-label { font-size: 11px; color: var(--text-dim); margin-bottom: 12px; }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 60px;
+  }
+  .bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    animation: growBar 1.2s ease-out forwards;
+    transform-origin: bottom;
+    opacity: 0;
+  }
+  @keyframes growBar {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+
+  .db-risk-list { display: flex; flex-direction: column; gap: 8px; }
+  .db-risk-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,240,245,0.5);
+    border: 1px solid rgba(255,105,180,0.1);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+  .db-risk-name { color: var(--text-mid); }
+  .risk-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 100px;
+    letter-spacing: .04em;
+  }
+  .risk-high { background: rgba(248,113,113,0.15); color: #F87171; }
+  .risk-mid  { background: rgba(251,191,36,0.15);  color: #FBB824; }
+  .risk-low  { background: rgba(52,211,153,0.15);  color: #34D399; }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--pink-deep);
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--pink);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-mid);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ─── FEATURES ─── */
+  .features { background: var(--bg); }
+
+  .features-head { margin-bottom: 64px; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .feat-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .5s ease, transform .5s ease, border-color .25s;
+  }
+  .feat-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .feat-card:hover {
+    border-color: rgba(255,105,180,0.35);
+    transform: translateY(-4px) !important;
+  }
+  .feat-card:nth-child(2) { transition-delay: .1s; }
+  .feat-card:nth-child(3) { transition-delay: .2s; }
+  .feat-card:nth-child(4) { transition-delay: .3s; }
+
+  .feat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grad-primary);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .feat-card:hover::after { opacity: 1; }
+
+  .feat-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-size: 22px;
+  }
+  .feat-icon.pink  { background: var(--pink-dim); }
+  .feat-icon.rose  { background: var(--pink-dim2); }
+  .feat-icon.green { background: rgba(52,211,153,0.12); }
+  .feat-icon.amber { background: rgba(251,191,36,0.12); }
+
+  .feat-title {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .feat-desc { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+
+  /* ─── STATS ─── */
+  .stats {
+    background: var(--bg2);
+    border-top: 1px solid rgba(255,105,180,0.1);
+    border-bottom: 1px solid rgba(255,105,180,0.1);
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 100% at 50% 50%, rgba(255,105,180,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 40px 20px;
+    border-right: 1px solid rgba(255,105,180,0.12);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+  .stat-item:nth-child(2) { transition-delay: .15s; }
+  .stat-item:nth-child(3) { transition-delay: .3s; }
+
+  .stat-num {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: clamp(44px, 5vw, 68px);
+    font-weight: 700;
+    line-height: 1;
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .stat-label {
+    font-size: 15px;
+    color: var(--text-mid);
+    max-width: 220px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* ─── TESTIMONIAL ─── */
+  .testimonial-section {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .testimonial-section .section-label,
+  .testimonial-section .section-title { text-align: center; }
+  .testimonial-section .section-title { margin-bottom: 48px; }
+
+  .testimonial-card {
+    max-width: 760px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 48px 56px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .testimonial-card.visible { opacity: 1; transform: translateY(0); }
+
+  .testimonial-card::before {
+    content: '\201C';
+    position: absolute;
+    top: -20px; left: 40px;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 180px;
+    font-weight: 700;
+    color: rgba(255,105,180,0.12);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .testimonial-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; top: 0;
+    background: radial-gradient(ellipse 60% 50% at 80% 80%, rgba(255,105,180,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .t-quote {
+    font-size: clamp(17px, 2vw, 22px);
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .t-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(52,211,153,0.08);
+    border: 1px solid rgba(52,211,153,0.2);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #34D399;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .t-stat::before {
+    content: '↑';
+    font-size: 16px;
+  }
+
+  .t-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255,105,180,0.12);
+    padding-top: 28px;
+  }
+  .t-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--grad-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .t-name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .t-role { font-size: 13px; color: var(--text-dim); }
+
+  /* ─── FORM ─── */
+  .form-section {
+    background: var(--bg2);
+    position: relative;
+    overflow: hidden;
+  }
+  .form-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 70% at 10% 50%, rgba(255,105,180,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 90% 30%, rgba(255,20,147,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .form-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .form-left .section-title { margin-bottom: 20px; }
+  .form-left .section-sub { margin-bottom: 36px; }
+
+  .form-perks { display: flex; flex-direction: column; gap: 16px; }
+  .form-perk {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .perk-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--pink-dim);
+    border: 1px solid rgba(255,105,180,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    color: var(--pink-deep);
+  }
+
+  .form-card {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(255,105,180,0.15);
+    border-radius: 20px;
+    padding: 44px 40px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+  }
+  .form-card h3 {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .form-card p {
+    font-size: 14px;
+    color: var(--text-mid);
+    margin-bottom: 32px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 8px;
+  }
+  .form-group input {
+    width: 100%;
+    background: rgba(255,240,245,0.6);
+    border: 1px solid rgba(255,105,180,0.2);
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s, background .2s;
+  }
+  .form-group input::placeholder { color: var(--text-dim); }
+  .form-group input:focus {
+    border-color: rgba(255,20,147,0.4);
+    background: rgba(255,240,245,0.9);
+  }
+
+  .btn-form {
+    width: 100%;
+    background: var(--grad-primary);
+    color: #FFFFFF;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+  }
+  .btn-form:hover {
+    opacity: .9;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+  .form-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 14px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid rgba(255,105,180,0.1);
+    padding: 36px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+  }
+  .footer-copy { font-size: 13px; color: var(--text-dim); }
+
+  /* ─── SUCCESS STATE ─── */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .success-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: rgba(52,211,153,0.12);
+    border: 2px solid rgba(52,211,153,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+  }
+  .form-success h4 {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .form-success p { font-size: 14px; color: var(--text-mid); }
+
+  /* ─── ROI CALCULATOR ─── */
+  .roi-section {
+    background: var(--bg);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .roi-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(255,105,180,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .roi-head { max-width: 600px; margin-bottom: 56px; }
+  .roi-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .roi-inputs { display: flex; flex-direction: column; gap: 32px; }
+  .roi-field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .roi-field label span {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--pink-deep);
+  }
+  .roi-field input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--pink) 0%, var(--pink) var(--val, 30%), rgba(255,105,180,0.2) var(--val, 30%), rgba(255,105,180,0.2) 100%);
+    outline: none;
+    cursor: pointer;
+  }
+  .roi-field input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--grad-primary);
+    box-shadow: 0 2px 8px rgba(255,105,180,0.4);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .roi-field input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+  .roi-results { display: flex; flex-direction: column; gap: 16px; }
+  .roi-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(255,105,180,0.15);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .roi-card-icon { font-size: 28px; flex-shrink: 0; }
+  .roi-card-label { font-size: 13px; color: var(--text-mid); margin-bottom: 4px; }
+  .roi-card-val {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .roi-card.highlight {
+    background: var(--grad-primary);
+    border-color: transparent;
+  }
+  .roi-card.highlight .roi-card-label { color: rgba(255,255,255,0.8); }
+  .roi-card.highlight .roi-card-val { color: #FFFFFF; font-size: 28px; }
+
+  .roi-fact {
+    margin-top: 8px;
+    background: var(--pink-dim);
+    border-left: 3px solid var(--pink);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .roi-fact strong { color: var(--pink-deep); }
+  .roi-cta {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .roi-section { padding: 70px 24px; }
+    .roi-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ─── HERO PHOTO ─── */
+  .hero-photo-section {
+    background: var(--grad-soft);
+    padding: 100px 60px;
+  }
+  .hero-photo-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 72px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-photo-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+  }
+  .hero-photo-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .hero-photo-wrap:hover .hero-photo-img {
+    transform: scale(1.02);
+  }
+  @media (max-width: 900px) {
+    .hero-photo-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-photo-section { padding: 70px 24px; }
+  }
+
+  /* ─── UNICORN MASCOT "ЮНИ" ─── */
+  .unicorn-wrap {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    z-index: 2;
+    pointer-events: none;
+    animation: floatUni 4s ease-in-out infinite;
+  }
+  @keyframes floatUni {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-12px) rotate(2deg); }
+  }
+  .unicorn-bubble {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FFFFFF;
+    border: 1.5px solid rgba(255,105,180,0.25);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pink-deep);
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+  }
+  .unicorn-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #FFFFFF;
+    border-bottom: 0;
+  }
+  @media (max-width: 1100px) {
+    .unicorn-wrap { bottom: 20px; right: 20px; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 80px; gap: 40px; }
+    .unicorn-wrap { position: static; display: flex; flex-direction: column; align-items: center; margin-top: 32px; animation: floatUni 4s ease-in-out infinite; }
+    section { padding: 70px 24px; }
+    .stats { padding: 60px 24px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,105,180,0.12); }
+    .stat-item:last-child { border-bottom: none; }
+    .features-grid { grid-template-columns: 1fr; }
+    .testimonial-card { padding: 32px 28px; }
+    .form-inner { grid-template-columns: 1fr; gap: 50px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><img src="datapeople-logo.png" alt="Data People" style="height:36px;width:auto;display:block;"></a>
+  <div class="nav-links">
+    <a href="#features">Возможности</a>
+    <a href="#roi">ROI</a>
+    <a href="#stats">Результаты</a>
+    <a href="#form">Демо</a>
+  </div>
+  <a href="#form" class="nav-cta">Получить демо</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🦄 HR-аналитика нового поколения</div>
+    <h1>Знайте всё<br>о своих<br><span class="accent">людях</span><span class="accent2">.</span></h1>
+    <p class="hero-sub">
+      Data People помогает компаниям понять, что происходит с их сотрудниками — дашборды, предиктивная аналитика, сигналы о текучке и выгорании прежде, чем они стали проблемой.
+    </p>
+    <div class="hero-actions">
+      <a href="#form" class="btn-primary">Запросить демо</a>
+      <a href="#features" class="btn-ghost">
+        Как это работает
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD MOCKUP -->
+  <div class="hero-visual">
+    <div class="dashboard">
+      <div class="db-header">
+        <span class="db-title">HR Dashboard — Апрель 2026</span>
+        <div class="db-dots">
+          <div class="db-dot"></div>
+          <div class="db-dot"></div>
+          <div class="db-dot"></div>
+        </div>
+      </div>
+
+      <div class="db-grid">
+        <div class="db-stat">
+          <div class="db-stat-label">Индекс удержания</div>
+          <div class="db-stat-val">87<span style="font-size:14px;color:var(--text-dim)">%</span></div>
+          <div class="db-stat-sub up">↑ +3.2% за квартал</div>
+        </div>
+        <div class="db-stat">
+          <div class="db-stat-label">Риск выгорания</div>
+          <div class="db-stat-val" style="color:#FBB824">12</div>
+          <div class="db-stat-sub" style="color:var(--text-dim)">сотрудников в зоне</div>
+        </div>
+      </div>
+
+      <div class="db-chart-wrap">
+        <div class="db-chart-label">Текучесть по месяцам — 2026</div>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+
+      <div style="font-size:11px;color:var(--text-dim);margin-bottom:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Риск увольнения — топ кандидаты</div>
+      <div class="db-risk-list">
+        <div class="db-risk-item">
+          <span class="db-risk-name">Отдел разработки · 4 чел.</span>
+          <span class="risk-badge risk-high">Высокий</span>
+        </div>
+        <div class="db-risk-item">
+          <span class="db-risk-name">Отдел продаж · 7 чел.</span>
+          <span class="risk-badge risk-mid">Средний</span>
+        </div>
+        <div class="db-risk-item">
+          <span class="db-risk-name">Операционный · 11 чел.</span>
+          <span class="risk-badge risk-low">Низкий</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNICORN MASCOT "ЮНИ" -->
+  <div class="unicorn-wrap">
+    <div class="unicorn-bubble">Привет! Я Юни 🦄</div>
+    <svg width="140" height="160" viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Юни — единорог Data People">
+      <defs>
+        <linearGradient id="hornGrad" x1="70" y1="4" x2="70" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFD700"/>
+          <stop offset="100%" stop-color="#FFA500"/>
+        </linearGradient>
+        <linearGradient id="maneGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#FF1493"/>
+          <stop offset="25%"  stop-color="#FF69B4"/>
+          <stop offset="55%"  stop-color="#FFD700"/>
+          <stop offset="80%"  stop-color="#87CEEB"/>
+          <stop offset="100%" stop-color="#DA70D6"/>
+        </linearGradient>
+        <linearGradient id="bodyGrad" x1="70" y1="50" x2="70" y2="148" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFF0F5"/>
+          <stop offset="100%" stop-color="#FFD6E8"/>
+        </linearGradient>
+      </defs>
+      <!-- Horn -->
+      <polygon points="70,4 62,44 78,44" fill="url(#hornGrad)"/>
+      <!-- Body -->
+      <ellipse cx="70" cy="105" rx="42" ry="46" fill="url(#bodyGrad)" stroke="#FFB6C1" stroke-width="1.5"/>
+      <!-- Head -->
+      <ellipse cx="70" cy="62" rx="30" ry="27" fill="#FFF5F8" stroke="#FFB6C1" stroke-width="1.5"/>
+      <!-- Mane -->
+      <path d="M41 54 Q25 38 28 62 Q24 80 40 88" stroke="url(#maneGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M44 52 Q28 34 30 58 Q26 78 42 90" stroke="url(#maneGrad)" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.65"/>
+      <!-- Ear -->
+      <polygon points="53,40 47,22 61,34" fill="#FFB6C1" stroke="#FF69B4" stroke-width="1"/>
+      <polygon points="53,38 50,27 58,33" fill="#FF8DC0"/>
+      <!-- Eye -->
+      <ellipse cx="62" cy="60" rx="6" ry="6.5" fill="white" stroke="#4A4A4A" stroke-width="1"/>
+      <ellipse cx="63" cy="61" rx="3.5" ry="3.8" fill="#3A2A2A"/>
+      <ellipse cx="64.5" cy="59" rx="1.2" ry="1.2" fill="white"/>
+      <!-- Smile -->
+      <path d="M57 72 Q62 78 68 72" stroke="#FF69B4" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Blush -->
+      <ellipse cx="54" cy="69" rx="7" ry="4" fill="#FFB6C1" opacity="0.5"/>
+      <!-- Tail -->
+      <path d="M112 98 Q132 76 128 108 Q136 132 112 130" stroke="url(#maneGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- Legs -->
+      <rect x="50" y="140" width="12" height="18" rx="6" fill="#FFD6E8" stroke="#FFB6C1" stroke-width="1"/>
+      <rect x="66" y="143" width="12" height="15" rx="6" fill="#FFD6E8" stroke="#FFB6C1" stroke-width="1"/>
+      <rect x="82" y="140" width="12" height="18" rx="6" fill="#FFD6E8" stroke="#FFB6C1" stroke-width="1"/>
+      <!-- Hearts -->
+      <text x="92" y="76" font-size="12" text-anchor="middle" opacity="0.75">💕</text>
+    </svg>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-head">
+    <div class="section-label">Возможности</div>
+    <div class="section-title">Всё, что нужно<br>HR-команде для решений</div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon pink">💰</div>
+      <div class="feat-title">Экономия на текучести</div>
+      <div class="feat-desc">Замена одного сотрудника обходится в 50–200% от его годового оклада. Data People снижает текучку в среднем на 34%. Модель предсказывает увольнения с точностью 84% — заблаговременно, не постфактум.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon rose">🔭</div>
+      <div class="feat-title">Видите проблемы заранее</div>
+      <div class="feat-desc">Предиктивные модели анализируют 40+ сигналов — от загрузки до коммуникационных паттернов — и предупреждают о рисках за 4–8 недель до критической точки.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon green">📊</div>
+      <div class="feat-title">Дашборды под ваш процесс</div>
+      <div class="feat-desc">Готовые виджеты для ежедневного мониторинга и стратегических встреч. Интеграция с 1С:ЗУП, SAP HR, Bitrix24, Slack — включая 1С:ЗУП, которого нет у конкурентов. 80% наших клиентов работают именно на нём.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon amber">🧠</div>
+      <div class="feat-title">ИИ-рекомендации</div>
+      <div class="feat-desc">Не просто графики — конкретные шаги: кому предложить пересмотр роли, кому нужен отдых, а кто готов к повышению. HR становится стратегическим партнёром бизнеса.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="roi-section" id="roi">
+  <div class="roi-head">
+    <div class="section-label">Калькулятор ROI</div>
+    <div class="section-title">Сколько стоит текучесть<br>именно для вас?</div>
+    <p class="section-sub">Введите параметры вашей компании — и узнайте, сколько вы теряете сейчас и сколько сэкономите с Data People.</p>
+  </div>
+  <div class="roi-inner">
+    <div class="roi-inputs">
+      <div class="roi-field">
+        <label>Количество сотрудников <span id="lbl-emp">1 000</span></label>
+        <input type="range" id="sl-emp" min="100" max="10000" step="100" value="1000">
+      </div>
+      <div class="roi-field">
+        <label>Средняя зарплата, руб./мес. <span id="lbl-sal">80 000</span></label>
+        <input type="range" id="sl-sal" min="30000" max="300000" step="5000" value="80000">
+      </div>
+      <div class="roi-field">
+        <label>Годовая текучесть <span id="lbl-turn">15%</span></label>
+        <input type="range" id="sl-turn" min="5" max="40" step="1" value="15">
+      </div>
+    </div>
+    <div class="roi-results">
+      <div class="roi-card">
+        <div class="roi-card-icon">📉</div>
+        <div>
+          <div class="roi-card-label">Потери от текучести сейчас</div>
+          <div class="roi-card-val" id="res-loss">90 млн руб./год</div>
+        </div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-card-icon">💰</div>
+        <div>
+          <div class="roi-card-label">Экономия с Data People (−34%)</div>
+          <div class="roi-card-val" id="res-save">30,6 млн руб./год</div>
+        </div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-card-icon">🧾</div>
+        <div>
+          <div class="roi-card-label">Стоимость платформы</div>
+          <div class="roi-card-val" id="res-cost">4,2 млн руб./год</div>
+        </div>
+      </div>
+      <div class="roi-card highlight">
+        <div class="roi-card-icon">🚀</div>
+        <div>
+          <div class="roi-card-label">Ваш ROI</div>
+          <div class="roi-card-val" id="res-roi">7,3x</div>
+        </div>
+      </div>
+      <div class="roi-fact">
+        <strong>Пример из практики:</strong> Росатом сэкономил 47 млн рублей за 8 месяцев — текучесть снизилась с 18% до 11%. Средний ROI наших 78 клиентов — <strong>6x</strong>.
+      </div>
+      <div class="roi-cta">
+        <a href="#form" class="btn-primary">Рассчитать точнее для вашей компании →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO PHOTO -->
+<section class="hero-photo-section">
+  <div class="hero-photo-inner">
+    <div class="hero-photo-text">
+      <div class="section-label">В действии</div>
+      <div class="section-title">Аналитика, которую<br>понимают люди</div>
+      <p class="section-sub">Data People превращает данные о сотрудниках в понятные инсайты — прямо на встрече с командой.</p>
+    </div>
+    <div class="hero-photo-wrap">
+      <img src="images/hero.jpg" alt="Команда работает с HR-дашбордом Data People" class="hero-photo-img">
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num" data-target="78" data-suffix="">0</div>
+      <div class="stat-label">компаний доверяют Data People принятие решений о людях</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="34" data-suffix="%">0</div>
+      <div class="stat-label">среднее снижение текучести у клиентов, следующих рекомендациям системы</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="6" data-suffix="x">0</div>
+      <div class="stat-label">средний возврат инвестиций у клиентов за первый год</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="section-label">Отзывы</div>
+  <div class="section-title">Что говорят клиенты</div>
+  <div class="testimonial-card">
+    <p class="t-quote">
+      «До Data People мы управляли текучестью реактивно — узнавали об уходе в день заявления. За 8 месяцев работы с системой текучесть снизилась с 18% до 11%. Это 47 миллионов рублей сохранённых затрат на подбор, онбординг и потерю производительности.»
+    </p>
+    <div class="t-stat">Сэкономили 47 млн рублей за 8 месяцев</div>
+    <div class="t-author">
+      <div class="t-avatar">РА</div>
+      <div>
+        <div class="t-name">Дирекция по персоналу</div>
+        <div class="t-role">Росатом · 12 000 сотрудников · текучесть 18% → 11%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="form">
+  <div class="form-inner">
+    <div class="form-left">
+      <div class="section-label">Попробовать</div>
+      <div class="section-title">Запросите<br>персональное демо</div>
+      <p class="section-sub">Покажем платформу на реальных данных вашей отрасли. Без обязательств, без подготовки с вашей стороны — просто 30 минут и конкретные инсайты.</p>
+      <div class="form-perks">
+        <div class="form-perk">
+          <div class="perk-dot">✓</div>
+          <span>Первые результаты за 2 недели</span>
+        </div>
+        <div class="form-perk">
+          <div class="perk-dot">✓</div>
+          <span>Интеграция с вашими HR-системами</span>
+        </div>
+        <div class="form-perk">
+          <div class="perk-dot">✓</div>
+          <span>Пилотный период 30 дней бесплатно</span>
+        </div>
+        <div class="form-perk">
+          <div class="perk-dot">✓</div>
+          <span>Выделенный менеджер по внедрению</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Оставить заявку</h3>
+      <p>Свяжемся в течение одного рабочего дня</p>
+
+      <form id="demoForm" action="https://formspree.io/f/xqegjylb" method="POST">
+        <div class="form-group">
+          <label>Ваше имя</label>
+          <input type="text" name="name" placeholder="Анна Иванова" required>
+        </div>
+        <div class="form-group">
+          <label>Рабочая почта</label>
+          <input type="email" name="email" placeholder="anna@company.ru" required>
+        </div>
+        <div class="form-group">
+          <label>Компания</label>
+          <input type="text" name="company" placeholder="Название компании" required>
+        </div>
+        <input type="hidden" name="roi_employees" id="hidden-emp">
+        <input type="hidden" name="roi_salary" id="hidden-sal">
+        <input type="hidden" name="roi_turnover" id="hidden-turn">
+        <input type="hidden" name="roi_loss" id="hidden-loss">
+        <input type="hidden" name="roi_saving" id="hidden-save">
+        <input type="hidden" name="roi_result" id="hidden-roi">
+        <button type="submit" class="btn-form">Получить демо →</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✓</div>
+        <h4>Заявка отправлена!</h4>
+        <p>Мы свяжемся с вами в течение одного рабочего дня и согласуем удобное время для демо.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="datapeople-logo.png" alt="Data People" style="height:28px;width:auto;display:block;opacity:0.85;"></div>
+  <div class="footer-copy">© 2026 Data People. HR-аналитика нового поколения.</div>
+</footer>
+
+<script>
+  // ─── BAR CHART ───
+  const barData = [4.2, 5.1, 3.8, 4.7, 6.2, 5.5, 4.0, 3.3, 3.9, 2.8, 3.1, 2.4];
+  const maxVal = Math.max(...barData);
+  const colors = ['rgba(255,105,180,0.5)','rgba(255,105,180,0.5)','rgba(255,105,180,0.5)','rgba(255,105,180,0.5)','rgba(248,113,113,0.7)','rgba(248,113,113,0.7)','rgba(255,105,180,0.5)','rgba(255,105,180,0.6)','rgba(255,105,180,0.6)','rgba(255,105,180,0.7)','rgba(255,105,180,0.7)','rgba(52,211,153,0.7)'];
+  const chart = document.getElementById('barChart');
+  barData.forEach((v, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (v / maxVal * 100) + '%';
+    bar.style.background = colors[i];
+    bar.style.animationDelay = (i * 0.06) + 's';
+    chart.appendChild(bar);
+  });
+
+  // ─── INTERSECTION OBSERVER ───
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.feat-card, .stat-item, .testimonial-card').forEach(el => io.observe(el));
+
+  // ─── COUNTER ANIMATION ───
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      el.textContent = Math.round(ease(progress) * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('[data-target]').forEach(el => counterIO.observe(el));
+
+  // ─── FORM SUBMIT ───
+  document.getElementById('demoForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = this;
+    const btn = form.querySelector('.btn-form');
+    btn.textContent = 'Отправляем...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } else {
+        btn.textContent = 'Ошибка — попробуйте ещё раз';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Ошибка — попробуйте ещё раз';
+      btn.disabled = false;
+    }
+  });
+
+  // ─── ROI CALCULATOR ───
+  function fmtMln(n) {
+    if (n >= 1e6) return (n / 1e6).toLocaleString('ru-RU', {maximumFractionDigits: 1}) + ' млн руб./год';
+    return (n / 1000).toLocaleString('ru-RU', {maximumFractionDigits: 0}) + ' тыс. руб./год';
+  }
+  function fmtRoi(n) { return n.toLocaleString('ru-RU', {maximumFractionDigits: 1}) + 'x'; }
+  function fmtNum(n) { return n.toLocaleString('ru-RU'); }
+
+  function updateRoi() {
+    const emp  = +document.getElementById('sl-emp').value;
+    const sal  = +document.getElementById('sl-sal').value;
+    const turn = +document.getElementById('sl-turn').value;
+
+    document.getElementById('lbl-emp').textContent  = fmtNum(emp);
+    document.getElementById('lbl-sal').textContent  = fmtNum(sal);
+    document.getElementById('lbl-turn').textContent = turn + '%';
+
+    // update slider fill
+    ['sl-emp','sl-sal','sl-turn'].forEach(id => {
+      const el = document.getElementById(id);
+      const pct = ((el.value - el.min) / (el.max - el.min) * 100).toFixed(1) + '%';
+      el.style.setProperty('--val', pct);
+    });
+
+    const replaceCost = sal * 7.5;
+    const annualLoss  = emp * (turn / 100) * replaceCost;
+    const savings     = annualLoss * 0.34;
+    const platformCost = emp * 350 * 12;
+    const roi         = savings / platformCost;
+
+    document.getElementById('res-loss').textContent = fmtMln(annualLoss);
+    document.getElementById('res-save').textContent = fmtMln(savings);
+    document.getElementById('res-cost').textContent = fmtMln(platformCost);
+    document.getElementById('res-roi').textContent  = fmtRoi(roi);
+
+    document.getElementById('hidden-emp').value   = emp + ' сотрудников';
+    document.getElementById('hidden-sal').value   = fmtNum(sal) + ' руб./мес.';
+    document.getElementById('hidden-turn').value  = turn + '%';
+    document.getElementById('hidden-loss').value  = fmtMln(annualLoss);
+    document.getElementById('hidden-save').value  = fmtMln(savings);
+    document.getElementById('hidden-roi').value   = fmtRoi(roi);
+  }
+
+  ['sl-emp','sl-sal','sl-turn'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateRoi);
+  });
+  updateRoi();
+
+  // ─── NAV SMOOTH SCROLL ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
